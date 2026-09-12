@@ -165,12 +165,13 @@ async function loadFriends() {
     const grid = document.getElementById('friends-grid');
     grid.innerHTML = '';
 
-  if (!links || links.length === 0) {
+    if (!links || links.length === 0) {
         grid.style.display = 'block'; 
         grid.innerHTML = '<p style="font-size: 0.9rem; text-align: center; margin-top: 1rem; color: var(--medium);">no friends yet. add some to see their boxes.</p>';
         return;
     }
-    grid.style.display = 'grid'; // sets it back to normal when you have friends
+    
+    grid.style.display = 'grid';
 
     const friendIds = links.map(link => link.requester_id === currentUser.id ? link.receiver_id : link.requester_id);
     
@@ -179,7 +180,10 @@ async function loadFriends() {
     friends.forEach(friend => {
         const box = document.createElement('div');
         box.className = 'friend-box';
-box.onclick = () => openAdviceModal(friend.usercode, friend.display_name, friend.id);        
+        
+        // This specific line ensures the friend.id is passed so the unfriend button works
+        box.onclick = () => openAdviceModal(friend.usercode, friend.display_name, friend.id);
+        
         let bubbleHtml = friend.status_prompt ? `<div class="thought-bubble">${friend.status_prompt}</div>` : '';
 
         box.innerHTML = `
@@ -313,14 +317,16 @@ function openAdviceModal(code, name, id) {
 async function unfriend() {
     const friendId = document.getElementById('advice-receiver-id').value;
     
+    // catches the error if the ID didn't load properly
+    if (!friendId) return alert("error: couldn't find friend ID."); 
+    
     if (!confirm("are u sure u want to remove them?")) return;
 
-    // deletes the link whether you sent the request or they did
-    await db.from('friendships')
-        .delete()
-        .or(`and(requester_id.eq.${currentUser.id},receiver_id.eq.${friendId}),and(requester_id.eq.${friendId},receiver_id.eq.${currentUser.id})`);
+    // checks and deletes the link regardless of who sent the original request
+    await db.from('friendships').delete().match({ requester_id: currentUser.id, receiver_id: friendId });
+    await db.from('friendships').delete().match({ requester_id: friendId, receiver_id: currentUser.id });
 
     alert("friend removed.");
     closeAdviceModal();
-    loadDashboard(); // immediately hides their box
+    loadDashboard(); 
 }
