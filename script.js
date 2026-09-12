@@ -236,6 +236,19 @@ async function loadMyBox(type = 'received') {
         return;
     }
 
+    // if we are looking at the sent tab, quickly fetch the real names for those codes
+    let nameMap = {};
+    if (type === 'sent') {
+        const uniqueCodes = [...new Set(data.map(slip => slip.receiver_code))];
+        const { data: profiles } = await db.from('profiles')
+            .select('usercode, display_name')
+            .in('usercode', uniqueCodes);
+            
+        if (profiles) {
+            profiles.forEach(p => nameMap[p.usercode] = p.display_name);
+        }
+    }
+
     data.forEach(slip => {
         const item = document.createElement('div');
         item.className = 'vlog-item';
@@ -253,12 +266,15 @@ async function loadMyBox(type = 'received') {
                 ${stampHtml}
             `;
         } else {
+            // swap the code out for their actual display name
+            let targetName = nameMap[slip.receiver_code] || 'a friend';
+            
             let stampStatus = slip.stamp_reaction 
                 ? `<span style="font-weight: bold; color: var(--darker);">${slip.stamp_reaction}</span>` 
                 : `<span style="color: var(--medium); font-style: italic;">unstamped</span>`;
                 
             item.innerHTML = `
-                <span class="topic" style="width: 100%;">"${slip.message}" <br><small style="color: var(--medium);">to box: ${slip.receiver_code}</small></span>
+                <span class="topic" style="width: 100%;">"${slip.message}" <br><small style="color: var(--medium);">to: ${targetName}</small></span>
                 <div style="align-self: flex-end; font-size: 0.8rem;">reaction: ${stampStatus}</div>
             `;
         }
