@@ -60,8 +60,12 @@ button:hover { transform: translateY(-2px); }
 .topic { font-size: 0.9rem; }
 .stamp-btn { background-color: var(--medium); font-size: 0.75rem; padding: 0.2rem 0.5rem; }
 
-.friend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 2rem; padding: 1rem 0; }
-.friend-box { display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer; transition: transform 0.2s; }
+.friend-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); 
+  gap: 3.5rem 2rem; /* increased row gap so bubbles have space */
+  padding: 3rem 0 1rem 0; /* pushes the first row down */
+}.friend-box { display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer; transition: transform 0.2s; }
 .friend-box:hover { transform: scale(1.05); }
 .box-icon { font-size: 3.5rem; line-height: 1; }
 .friend-name { font-weight: bold; margin-top: 0.5rem; }

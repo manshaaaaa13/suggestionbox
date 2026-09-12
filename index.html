@@ -62,10 +62,14 @@
             <span class="close-btn" onclick="closeAdviceModal()">×</span>
             <h3 id="advice-target-name">drop advice</h3>
             <div class="modal-section" style="border: none; margin-top: 0; padding-top: 0;">
-                <textarea id="advice-text" rows="3" placeholder="send your unsolicited advice here..." style="width: 100%; padding: 0.5rem; margin-bottom: 10px;"></textarea>
+                <textarea id="advice-text" rows="3" placeholder="type your terrible advice here..." style="width: 100%; padding: 0.5rem; margin-bottom: 10px;"></textarea>
                 <input type="text" id="advice-sender" placeholder="name (leave blank for anon)" style="margin-bottom: 10px;">
                 <input type="hidden" id="advice-receiver-code">
-                <button onclick="sendAdvice()">submit</button>
+                <input type="hidden" id="advice-receiver-id">
+                <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                    <button onclick="sendAdvice()">submit</button>
+                    <button onclick="unfriend()" style="background: none; border: none; color: #ff4757; padding: 0; font-size: 0.8rem; cursor: pointer;">remove friend</button>
+                </div>
             </div>
         </div>
     </div>

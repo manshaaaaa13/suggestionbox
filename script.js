@@ -179,8 +179,7 @@ async function loadFriends() {
     friends.forEach(friend => {
         const box = document.createElement('div');
         box.className = 'friend-box';
-        box.onclick = () => openAdviceModal(friend.usercode, friend.display_name);
-        
+box.onclick = () => openAdviceModal(friend.usercode, friend.display_name, friend.id);        
         let bubbleHtml = friend.status_prompt ? `<div class="thought-bubble">${friend.status_prompt}</div>` : '';
 
         box.innerHTML = `
@@ -304,8 +303,24 @@ async function reactToAdvice(slipId) {
         loadMyBox(); // refreshes the box to instantly show the new stamp
     }
 }
-function openAdviceModal(code, name) {
+function openAdviceModal(code, name, id) {
     document.getElementById('advice-target-name').textContent = `advice for ${name}`;
     document.getElementById('advice-receiver-code').value = code;
+    document.getElementById('advice-receiver-id').value = id; // saves it for the unfriend function
     document.getElementById('advice-modal').style.display = 'flex';
+}
+
+async function unfriend() {
+    const friendId = document.getElementById('advice-receiver-id').value;
+    
+    if (!confirm("are u sure u want to remove them?")) return;
+
+    // deletes the link whether you sent the request or they did
+    await db.from('friendships')
+        .delete()
+        .or(`and(requester_id.eq.${currentUser.id},receiver_id.eq.${friendId}),and(requester_id.eq.${friendId},receiver_id.eq.${currentUser.id})`);
+
+    alert("friend removed.");
+    closeAdviceModal();
+    loadDashboard(); // immediately hides their box
 }
