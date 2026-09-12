@@ -1,0 +1,89 @@
+:root {
+  --white: #F7F3F0; --darker: #2F1328; --dark: #4B212F;
+  --medium: #7E4D56; --light: #996E7D; --bg: #FDFAF8; --paper2: #F2EAE6;
+}
+
+body.dark-mode {
+  --bg: #2F1328; --white: #4B212F; --paper2: #4B212F;
+  --darker: #FDFAF8; --dark: #F7F3F0; --medium: #E2D0D4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Lora', serif; }
+body { background-color: var(--bg); color: var(--darker); line-height: 1.5; padding: 0 1rem; display: flex; flex-direction: column; min-height: 100vh; }
+
+header {
+  display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem;
+  background-color: var(--bg); border: 1.5px solid var(--darker); border-radius: 10px;
+  margin-top: 1rem; max-width: 800px; width: 100%; margin-left: auto; margin-right: auto;
+}
+
+.logo { font-weight: 700; font-size: 1.1rem; color: var(--dark); }
+.header-actions { display: flex; gap: 1rem; align-items: center; }
+.theme-toggle { cursor: pointer; font-size: 1.2rem; user-select: none; color: var(--darker); }
+.profile-btn { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+
+.container { flex: 1; display: flex; flex-direction: column; align-items: center; width: 100%; margin: 2rem auto; max-width: 800px; }
+.vlog-section {
+  padding: 2.5rem 1.5rem; width: 100%; border: 1.5px solid var(--darker); border-radius: 16px;
+  background-color: var(--white); box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 2rem;
+}
+
+h2 { text-align: center; margin-bottom: 1.5rem; font-size: 1.6rem; }
+h3, h4 { margin-bottom: 0.75rem; }
+
+.password-screen {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  background-color: var(--bg); display: flex; justify-content: center; align-items: center; z-index: 999;
+}
+.password-box {
+  background-color: var(--white); padding: 2.5rem; border: 1.5px solid var(--darker);
+  border-radius: 12px; text-align: center; box-shadow: 0 6px 0 var(--darker); width: 90%; max-width: 400px;
+}
+.input-group { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
+.switch-auth { margin-top: 1rem; font-size: 0.85rem; cursor: pointer; text-decoration: underline; color: var(--medium); }
+
+input, textarea {
+  padding: 0.6rem; border: 1.5px solid var(--darker); border-radius: 8px; background: var(--bg); color: var(--darker); width: 100%;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--medium); }
+button {
+  background-color: var(--dark); color: var(--white); padding: 0.6rem 1.2rem; border: 1.5px solid var(--darker);
+  border-radius: 8px; cursor: pointer; font-weight: bold; transition: transform 0.1s;
+}
+button:hover { transform: translateY(-2px); }
+
+.vlog-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.vlog-item {
+  display: flex; justify-content: space-between; align-items: center; background-color: var(--bg);
+  border: 1.5px solid var(--darker); border-radius: 8px; padding: 0.75rem 1rem; text-align: left;
+}
+.topic { font-size: 0.9rem; }
+.stamp-btn { background-color: var(--medium); font-size: 0.75rem; padding: 0.2rem 0.5rem; }
+
+.friend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 2rem; padding: 1rem 0; }
+.friend-box { display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer; transition: transform 0.2s; }
+.friend-box:hover { transform: scale(1.05); }
+.box-icon { font-size: 3.5rem; line-height: 1; }
+.friend-name { font-weight: bold; margin-top: 0.5rem; }
+
+.thought-bubble {
+  position: absolute; bottom: 100%; background: var(--bg); border: 1.5px solid var(--darker);
+  padding: 0.5rem 0.8rem; border-radius: 12px; font-size: 0.85rem; text-align: center; width: max-content;
+  max-width: 130px; margin-bottom: 8px; box-shadow: 2px 2px 0 var(--darker); line-height: 1.3;
+}
+.thought-bubble::after {
+  content: ''; position: absolute; top: 100%; left: 50%; margin-left: -6px;
+  border-width: 6px; border-style: solid; border-color: var(--darker) transparent transparent transparent;
+}
+
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5);
+  display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+.modal-content {
+  background: var(--white); padding: 2.5rem; border: 1.5px solid var(--darker); border-radius: 12px;
+  width: 90%; max-width: 400px; position: relative;
+}
+.close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; }
+.modal-section { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1.5px dashed var(--medium); display: flex; flex-direction: column; gap: 0.5rem; }
+.code-display { margin-bottom: 1rem; }

@@ -1,1 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>unsolicited advice.</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+</head>
+<body>
 
+    <div id="auth-overlay" class="password-screen">
+        <div class="password-box" id="login-box">
+            <h2>unsolicited advice.</h2>
+            <p style="font-size: 0.95rem;">enter your usercode.</p>
+            <div class="input-group">
+                <input type="text" id="login-code" placeholder="usercode...">
+                <button onclick="login()">enter</button>
+            </div>
+            <p class="switch-auth" onclick="toggleAuth()">need a code? register here.</p>
+        </div>
+
+        <div class="password-box" id="register-box" style="display: none;">
+            <h2>claim a box.</h2>
+            <div class="input-group" style="flex-direction: column; gap: 10px;">
+                <input type="text" id="reg-name" placeholder="display name">
+                <input type="tel" id="reg-phone" placeholder="phone number (10 digits)">
+                <button onclick="register()">get my code</button>
+            </div>
+            <p class="switch-auth" onclick="toggleAuth()">already have a code? login.</p>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="toggleProfile()">×</span>
+            <h3>your profile</h3>
+            <p class="code-display">usercode: <strong id="display-usercode">...</strong></p>
+            
+            <div class="modal-section">
+                <h4>set status</h4>
+                <input type="text" placeholder="what's up?" id="status-input">
+                <button onclick="updateStatus()" style="margin-top: 5px;">update</button>
+            </div>
+
+            <div class="modal-section">
+                <h4>add friend</h4>
+                <input type="tel" placeholder="friend's phone number" id="add-friend-phone">
+                <button onclick="addFriend()" style="margin-top: 5px;">send request</button>
+            </div>
+
+            <div class="modal-section" id="pending-requests-section" style="display: none;">
+                <h4>pending requests</h4>
+                <div id="pending-requests-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="advice-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAdviceModal()">×</span>
+            <h3 id="advice-target-name">drop advice</h3>
+            <div class="modal-section" style="border: none; margin-top: 0; padding-top: 0;">
+                <textarea id="advice-text" rows="3" placeholder="type your terrible advice here..." style="width: 100%; padding: 0.5rem; margin-bottom: 10px;"></textarea>
+                <input type="text" id="advice-sender" placeholder="name (leave blank for anon)" style="margin-bottom: 10px;">
+                <input type="hidden" id="advice-receiver-code">
+                <button onclick="sendAdvice()">submit</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">unsolicited advice.</div>
+        <div class="header-actions">
+            <button class="profile-btn" onclick="toggleProfile()">profile</button>
+            <a class="theme-toggle" onclick="toggleTheme()" id="theme-icon">⏾</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="vlog-section">
+            <h2>your box.</h2>
+            <div class="vlog-list" id="my-box-feed">
+            </div>
+        </section>
+
+        <section class="vlog-section">
+            <h2>friends.</h2>
+            <div class="friend-grid" id="friends-grid">
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
