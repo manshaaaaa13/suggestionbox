@@ -80,7 +80,11 @@
 
     <main class="container">
         <section class="vlog-section">
-            <h2>your box.</h2>
+            <h2 style="margin-bottom: 0.5rem;">your box.</h2>
+            <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 1.5rem;">
+                <button onclick="loadMyBox('received')" id="btn-received" style="background: var(--darker); padding: 0.4rem 1rem;">received</button>
+                <button onclick="loadMyBox('sent')" id="btn-sent" style="background: var(--medium); padding: 0.4rem 1rem;">sent</button>
+            </div>
             <div class="vlog-list" id="my-box-feed">
             </div>
         </section>

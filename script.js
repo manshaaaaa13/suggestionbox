@@ -200,24 +200,39 @@ async function sendAdvice() {
     if (!text) return alert("type something first.");
     if (!sender) sender = "anon";
 
-    await db.from('advice_slips').insert([{ receiver_code: code, message: text, sender_name: sender }]);
+    await db.from('advice_slips').insert([{ 
+        receiver_code: code, 
+        message: text, 
+        sender_name: sender,
+        sender_id: currentUser.id // Tracks that YOU sent it
+    }]);
 
     alert("dropped in the box!");
     document.getElementById('advice-text').value = '';
     closeAdviceModal();
+    loadMyBox('sent'); // Auto-switches to sent tab so you see it
 }
 
-async function loadMyBox() {
-    const { data } = await db.from('advice_slips')
-        .select('*')
-        .eq('receiver_code', currentUser.usercode)
-        .order('created_at', { ascending: false });
+async function loadMyBox(type = 'received') {
+    document.getElementById('btn-received').style.background = type === 'received' ? 'var(--darker)' : 'var(--medium)';
+    document.getElementById('btn-sent').style.background = type === 'sent' ? 'var(--darker)' : 'var(--medium)';
 
     const feed = document.getElementById('my-box-feed');
+    feed.innerHTML = '<p style="text-align:center; font-size: 0.9rem;">loading...</p>';
+
+    let query = db.from('advice_slips').select('*').order('created_at', { ascending: false });
+
+    if (type === 'received') {
+        query = query.eq('receiver_code', currentUser.usercode);
+    } else {
+        query = query.eq('sender_id', currentUser.id);
+    }
+
+    const { data } = await query;
     feed.innerHTML = '';
     
     if (!data || data.length === 0) {
-        feed.innerHTML = '<p style="font-size: 0.9rem; text-align: center; margin-top: 1rem; color: var(--medium);">box is empty.</p>';
+        feed.innerHTML = `<p style="text-align:center; font-size: 0.9rem;">no ${type} advice.</p>`;
         return;
     }
 
@@ -228,14 +243,25 @@ async function loadMyBox() {
         item.style.alignItems = 'flex-start';
         item.style.gap = '0.5rem';
 
-        let stampHtml = slip.stamp_reaction 
-            ? `<div style="align-self: flex-end; background: var(--paper2); padding: 0.2rem 0.6rem; border-radius: 8px; font-weight: bold; font-size: 0.8rem; border: 1.5px solid var(--darker);">${slip.stamp_reaction}</div>` 
-            : `<button class="stamp-btn" style="align-self: flex-end;" onclick="reactToAdvice('${slip.id}')">stamp</button>`;
+        if (type === 'received') {
+            let stampHtml = slip.stamp_reaction 
+                ? `<div style="align-self: flex-end; background: var(--paper2); padding: 0.2rem 0.6rem; border-radius: 8px; font-weight: bold; font-size: 0.8rem; border: 1.5px solid var(--darker);">${slip.stamp_reaction}</div>` 
+                : `<button class="stamp-btn" style="align-self: flex-end;" onclick="reactToAdvice('${slip.id}')">stamp</button>`;
 
-        item.innerHTML = `
-            <span class="topic" style="width: 100%;">"${slip.message}" <br><small style="color: var(--medium);">- ${slip.sender_name}</small></span>
-            ${stampHtml}
-        `;
+            item.innerHTML = `
+                <span class="topic" style="width: 100%;">"${slip.message}" <br><small style="color: var(--medium);">- ${slip.sender_name}</small></span>
+                ${stampHtml}
+            `;
+        } else {
+            let stampStatus = slip.stamp_reaction 
+                ? `<span style="font-weight: bold; color: var(--darker);">${slip.stamp_reaction}</span>` 
+                : `<span style="color: var(--medium); font-style: italic;">unstamped</span>`;
+                
+            item.innerHTML = `
+                <span class="topic" style="width: 100%;">"${slip.message}" <br><small style="color: var(--medium);">to box: ${slip.receiver_code}</small></span>
+                <div style="align-self: flex-end; font-size: 0.8rem;">reaction: ${stampStatus}</div>
+            `;
+        }
         feed.appendChild(item);
     });
 }
