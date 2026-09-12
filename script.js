@@ -82,6 +82,7 @@ async function login() {
     localStorage.setItem('unsolicited_code', code);
     document.getElementById('auth-overlay').style.display = 'none';
     document.getElementById('display-usercode').textContent = currentUser.usercode;
+    document.getElementById('display-status').textContent = currentUser.status_prompt || 'none';
     
     loadDashboard();
 }
@@ -104,10 +105,12 @@ async function loadPendingRequests() {
 
     if (!reqs || reqs.length === 0) {
         section.style.display = 'none';
+        document.querySelector('.profile-btn').innerHTML = 'profile';
         return;
     }
 
     section.style.display = 'flex';
+    document.querySelector('.profile-btn').innerHTML = 'profile <span class="notif-dot"></span>';
     for (let r of reqs) {
         const { data: sender } = await db.from('profiles').select('display_name').eq('id', r.requester_id).single();
         container.innerHTML += `
@@ -148,6 +151,7 @@ async function updateStatus() {
     const status = document.getElementById('status-input').value;
     await db.from('profiles').update({ status_prompt: status }).eq('id', currentUser.id);
     alert("status updated!");
+    document.getElementById('display-status').textContent = status;
     document.getElementById('status-input').value = '';
     loadDashboard(); 
 }
@@ -257,4 +261,9 @@ async function reactToAdvice(slipId) {
     if (!error) {
         loadMyBox(); // refreshes the box to instantly show the new stamp
     }
+}
+function openAdviceModal(code, name) {
+    document.getElementById('advice-target-name').textContent = `advice for ${name}`;
+    document.getElementById('advice-receiver-code').value = code;
+    document.getElementById('advice-modal').style.display = 'flex';
 }
